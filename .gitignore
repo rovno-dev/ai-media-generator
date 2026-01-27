@@ -1,0 +1,59 @@
+# === Secrets & Environment ===
+.env
+.env.prod
+ui-config.json
+config.json
+webui.settings.bat
+webui-user.bat
+webui-user.sh
+params.txt
+
+# === System & IDE ===
+.DS_Store
+.idea/
+.vscode/
+
+# === Python & Virtual Envs ===
+__pycache__/
+*.py[cod]
+venv/
+.coverage*
+
+# === Node.js ===
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# === Large Models & AI Files ===
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+notification.mp3
+ESRGAN/
+SwinIR/
+repositories/
+embeddings/
+textual_inversion/
+extensions/
+gfpgan/weights/*.pth
+GFPGANv1.3.pth
+
+# === Output & Logs ===
+outputs/
+log/
+tmp/
+cache/
+cache.json*
+trace.json
+stdout.txt
+stderr.txt
+test_outputs/
+sysinfo-*-*-*-*-*.json
+
+# === App Specific ===
+styles.csv
+styles.csv.bak
+interrogate/
+user.css
+config_states/

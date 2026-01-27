@@ -1,0 +1,39 @@
+services:
+  api:
+    container_name: pickai_api
+    build:
+      context: ./backend
+      target: prod
+    working_dir: /app
+    environment:
+      GIGACHAT_API_KEY: ${GIGACHAT_API_KEY}
+      SD_WEBUI_URL: ${SD_WEBUI_URL}
+    ports:
+      - "${API_PORT}:${DEFAULT_PORT}"
+
+  frontend:
+    container_name: picai_frontend
+    profiles: ["prod"]
+    build:
+      context: ./frontend
+      target: prod
+    working_dir: /app
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+
+  nginx:
+    profiles: ["prod"]
+    image: nginx:alpine
+    container_name: picai_gateway
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/ssl:ro
+    depends_on:
+      - api
+      - frontend
